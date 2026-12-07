@@ -1,0 +1,188 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
+from .archival_summary import ArchivalSummary, ArchivalSummaryDict
+from .attribute_definition import AttributeDefinition, AttributeDefinitionDict
+from .billing_mode_summary import BillingModeSummary, BillingModeSummaryDict
+from .enums.global_table_settings_replication_mode_table_description import (
+    GlobalTableSettingsReplicationModeTableDescriptionOrStr,
+)
+from .enums.multi_region_consistency import MultiRegionConsistencyOrStr
+from .enums.table_status import TableStatusOrStr
+from .global_secondary_index_description import GlobalSecondaryIndexDescription, GlobalSecondaryIndexDescriptionDict
+from .global_table_witness_description import GlobalTableWitnessDescription, GlobalTableWitnessDescriptionDict
+from .key_schema_element import KeySchemaElement, KeySchemaElementDict
+from .local_secondary_index_description import LocalSecondaryIndexDescription, LocalSecondaryIndexDescriptionDict
+from .on_demand_throughput import OnDemandThroughput, OnDemandThroughputDict
+from .provisioned_throughput_description import ProvisionedThroughputDescription, ProvisionedThroughputDescriptionDict
+from .replica_description import ReplicaDescription, ReplicaDescriptionDict
+from .restore_summary import RestoreSummary, RestoreSummaryDict
+from .sse_description import SseDescription, SseDescriptionDict
+from .stream_specification import StreamSpecification, StreamSpecificationDict
+from .table_class_summary import TableClassSummary, TableClassSummaryDict
+from .table_warm_throughput_description import TableWarmThroughputDescription, TableWarmThroughputDescriptionDict
+from .vector_index_description import VectorIndexDescription, VectorIndexDescriptionDict
+
+
+class TableDescription(SdkBaseModel):
+    attribute_definitions: Optional[list[AttributeDefinition]] = Field(default=UNSET, alias="AttributeDefinitions")
+    """An array of AttributeDefinition objects. Each of these objects describes one attribute in the table and index key
+    schema. Each AttributeDefinition object in this array is composed of: AttributeName - The name of the attribute.
+    AttributeType - The data type for the attribute."""
+
+    table_name: Optional[str] = Field(default=UNSET, alias="TableName")
+    """The name of the table."""
+
+    key_schema: Optional[list[KeySchemaElement]] = Field(default=UNSET, alias="KeySchema")
+    """The primary key structure for the table. Each KeySchemaElement consists of: AttributeName - The name of the
+    attribute. KeyType - The role of the attribute: HASH - partition key RANGE - sort key The partition key of an item
+    is also known as its hash attribute. The term "hash attribute" derives from DynamoDB's usage of an internal hash
+    function to evenly distribute data items across partitions, based on their partition key values. The sort key of an
+    item is also known as its range attribute. The term "range attribute" derives from the way DynamoDB stores items
+    with the same partition key physica"""
+
+    table_status: Optional[TableStatusOrStr] = Field(default=UNSET, alias="TableStatus")
+    """The current state of the table: CREATING - The table is being created. UPDATING - The table/index configuration
+    is being updated. The table/index remains available for data operations when UPDATING. DELETING - The table is being
+    deleted. ACTIVE - The table is ready for use. INACCESSIBLE_ENCRYPTION_CREDENTIALS - The KMS key used to encrypt the
+    table in inaccessible. Table operations may fail due to failure to use the KMS key. DynamoDB will initiate the table
+    archival process when a table's KMS key remains inaccessible for more than seven days. ARCHIVING - The table is
+    being archived. Operations"""
+
+    creation_date_time: Optional[RFC3339DateTime] = Field(default=UNSET, alias="CreationDateTime")
+    """The date and time when the table was created, in UNIX epoch time format."""
+
+    provisioned_throughput: Optional[ProvisionedThroughputDescription] = Field(
+        default=UNSET, alias="ProvisionedThroughput"
+    )
+    table_size_bytes: Optional[int] = Field(default=UNSET, alias="TableSizeBytes")
+    """The total size of the specified table, in bytes. DynamoDB updates this value approximately every six hours.
+    Recent changes might not be reflected in this value."""
+
+    item_count: Optional[int] = Field(default=UNSET, alias="ItemCount")
+    """The number of items in the specified table. DynamoDB updates this value approximately every six hours. Recent
+    changes might not be reflected in this value."""
+
+    table_arn: Optional[str] = Field(default=UNSET, alias="TableArn")
+    """The Amazon Resource Name (ARN) that uniquely identifies the table."""
+
+    table_id: Optional[str] = Field(default=UNSET, alias="TableId")
+    """A unique identifier for the table, in UUID format, generated by DynamoDB when the table is created."""
+
+    billing_mode_summary: Optional[BillingModeSummary] = Field(default=UNSET, alias="BillingModeSummary")
+    local_secondary_indexes: Optional[list[LocalSecondaryIndexDescription]] = Field(
+        default=UNSET, alias="LocalSecondaryIndexes"
+    )
+    """Represents one or more local secondary indexes on the table. Each index is scoped to a given partition key value.
+    Tables with one or more local secondary indexes are subject to an item collection size limit, where the amount of
+    data within a given item collection cannot exceed 10 GB. Each element is composed of: IndexName - The name of the
+    local secondary index. KeySchema - Specifies the complete index key schema. The attribute names in the key schema
+    must be between 1 and 255 characters (inclusive). The key schema must begin with the same partition key as the
+    table. Projection - Specifies att"""
+
+    global_secondary_indexes: Optional[list[GlobalSecondaryIndexDescription]] = Field(
+        default=UNSET, alias="GlobalSecondaryIndexes"
+    )
+    """The global secondary indexes, if any, on the table. Each index is scoped to a given partition key value. Each
+    element is composed of: Backfilling - If true, then the index is currently in the backfilling phase. Backfilling
+    occurs only when a new global secondary index is added to the table. It is the process by which DynamoDB populates
+    the new index with data from the table. (This attribute does not appear for indexes that were created during a
+    CreateTable operation.) You can delete an index that is being created during the Backfilling phase when IndexStatus
+    is set to CREATING and Backfilling"""
+
+    stream_specification: Optional[StreamSpecification] = Field(default=UNSET, alias="StreamSpecification")
+    latest_stream_label: Optional[str] = Field(default=UNSET, alias="LatestStreamLabel")
+    """A timestamp, in ISO 8601 format, for this stream. Note that LatestStreamLabel is not a unique identifier for the
+    stream, because it is possible that a stream from another table might have the same timestamp. However, the
+    combination of the following three elements is guaranteed to be unique: Amazon Web Services customer ID Table name
+    StreamLabel"""
+
+    latest_stream_arn: Optional[str] = Field(default=UNSET, alias="LatestStreamArn")
+    """The Amazon Resource Name (ARN) that uniquely identifies the latest stream for this table."""
+
+    global_table_version: Optional[str] = Field(default=UNSET, alias="GlobalTableVersion")
+    """Represents the version of global tables in use, if the table is replicated across Amazon Web Services Regions."""
+
+    replicas: Optional[list[ReplicaDescription]] = Field(default=UNSET, alias="Replicas")
+    """Represents replicas of the table. After a successful disassociation, this list is absent or empty. To confirm
+    disassociation, also verify that TableStatus is ACTIVE."""
+
+    global_table_witnesses: Optional[list[GlobalTableWitnessDescription]] = Field(
+        default=UNSET, alias="GlobalTableWitnesses"
+    )
+    """The witness Region and its current status in the MRSC global table. Only one witness Region can be configured per
+    MRSC global table."""
+
+    global_table_settings_replication_mode: Optional[GlobalTableSettingsReplicationModeTableDescriptionOrStr] = Field(
+        default=UNSET, alias="GlobalTableSettingsReplicationMode"
+    )
+    """Indicates one of the settings synchronization modes for the global table: ENABLED: Indicates that the settings
+    synchronization mode for the global table is enabled. DISABLED: Indicates that the settings synchronization mode for
+    the global table is disabled. ENABLED_WITH_OVERRIDES: This mode is set by default for a same account global table.
+    Indicates that certain global table settings can be overridden."""
+
+    restore_summary: Optional[RestoreSummary] = Field(default=UNSET, alias="RestoreSummary")
+    sse_description: Optional[SseDescription] = Field(default=UNSET, alias="SSEDescription")
+    archival_summary: Optional[ArchivalSummary] = Field(default=UNSET, alias="ArchivalSummary")
+    table_class_summary: Optional[TableClassSummary] = Field(default=UNSET, alias="TableClassSummary")
+    deletion_protection_enabled: Optional[bool] = Field(default=UNSET, alias="DeletionProtectionEnabled")
+    """Indicates whether deletion protection is enabled (true) or disabled (false) on the table."""
+
+    disassociation_protection_enabled: Optional[bool] = Field(default=UNSET, alias="DisassociationProtectionEnabled")
+    """Specifies whether disassociation protection is enabled (true) or disabled (false) for the local global table
+    replica. Protection is enabled by default."""
+
+    on_demand_throughput: Optional[OnDemandThroughput] = Field(default=UNSET, alias="OnDemandThroughput")
+    warm_throughput: Optional[TableWarmThroughputDescription] = Field(default=UNSET, alias="WarmThroughput")
+    multi_region_consistency: Optional[MultiRegionConsistencyOrStr] = Field(
+        default=UNSET, alias="MultiRegionConsistency"
+    )
+    """Indicates one of the following consistency modes for a global table: EVENTUAL: Indicates that the global table is
+    configured for multi-Region eventual consistency (MREC). STRONG: Indicates that the global table is configured for
+    multi-Region strong consistency (MRSC). If you don't specify this field, the global table consistency mode defaults
+    to EVENTUAL. For more information about global tables consistency modes, see Consistency modes in DynamoDB developer
+    guide."""
+
+    vector_indexes: Optional[list[VectorIndexDescription]] = Field(default=UNSET, alias="VectorIndexes")
+    """The vector indexes, if any, on the table. Each element is composed of: IndexName - The name of the vector index.
+    IndexStatus - The current status of the vector index: CREATING, ACTIVE, or DELETING. Backfilling - Specifies whether
+    the index is currently backfilling. During backfill, SearchVectors operations might return incomplete results.
+    VectorAttribute - The attribute that contains vector embeddings. Dimensions - The number of dimensions in each
+    vector. DistanceFunction - The distance function used to calculate similarity (COSINE, EUCLIDEAN, or DOT_PRODUCT).
+    SearchSchema - The partition key"""
+
+
+class TableDescriptionDict(TypedDict):
+    attribute_definitions: NotRequired[list[AttributeDefinitionDict]]
+    table_name: NotRequired[str]
+    key_schema: NotRequired[list[KeySchemaElementDict]]
+    table_status: NotRequired[TableStatusOrStr]
+    creation_date_time: NotRequired[RFC3339DateTime]
+    provisioned_throughput: NotRequired[ProvisionedThroughputDescriptionDict]
+    table_size_bytes: NotRequired[int]
+    item_count: NotRequired[int]
+    table_arn: NotRequired[str]
+    table_id: NotRequired[str]
+    billing_mode_summary: NotRequired[BillingModeSummaryDict]
+    local_secondary_indexes: NotRequired[list[LocalSecondaryIndexDescriptionDict]]
+    global_secondary_indexes: NotRequired[list[GlobalSecondaryIndexDescriptionDict]]
+    stream_specification: NotRequired[StreamSpecificationDict]
+    latest_stream_label: NotRequired[str]
+    latest_stream_arn: NotRequired[str]
+    global_table_version: NotRequired[str]
+    replicas: NotRequired[list[ReplicaDescriptionDict]]
+    global_table_witnesses: NotRequired[list[GlobalTableWitnessDescriptionDict]]
+    global_table_settings_replication_mode: NotRequired[GlobalTableSettingsReplicationModeTableDescriptionOrStr]
+    restore_summary: NotRequired[RestoreSummaryDict]
+    sse_description: NotRequired[SseDescriptionDict]
+    archival_summary: NotRequired[ArchivalSummaryDict]
+    table_class_summary: NotRequired[TableClassSummaryDict]
+    deletion_protection_enabled: NotRequired[bool]
+    disassociation_protection_enabled: NotRequired[bool]
+    on_demand_throughput: NotRequired[OnDemandThroughputDict]
+    warm_throughput: NotRequired[TableWarmThroughputDescriptionDict]
+    multi_region_consistency: NotRequired[MultiRegionConsistencyOrStr]
+    vector_indexes: NotRequired[list[VectorIndexDescriptionDict]]
